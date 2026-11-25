@@ -373,14 +373,14 @@ const PretextPage: FC<PretextPageProps> = () => {
   // #region logic functions start
   const prepared = useMemo(() => {
     return prepare(deferredText, fontShorthand, { whiteSpace: whiteSpaceMode });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line official-hooks/exhaustive-deps
   }, [deferredText, localeMode, whiteSpaceMode]);
 
   const preparedWithSegments = useMemo(() => {
     return prepareWithSegments(deferredText, fontShorthand, {
       whiteSpace: whiteSpaceMode,
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line official-hooks/exhaustive-deps
   }, [deferredText, localeMode, whiteSpaceMode]);
 
   const currentLayout = useMemo(() => {
@@ -435,7 +435,7 @@ const PretextPage: FC<PretextPageProps> = () => {
     );
 
     return layoutWithLines(preparedWhitespace, 320, lineHeight);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line official-hooks/exhaustive-deps
   }, [lineHeight, localeMode]);
 
   const whitespacePreWrapLines = useMemo(() => {
@@ -448,7 +448,7 @@ const PretextPage: FC<PretextPageProps> = () => {
     );
 
     return layoutWithLines(preparedWhitespace, 320, lineHeight);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line official-hooks/exhaustive-deps
   }, [lineHeight, localeMode]);
 
   const flowLayout = useMemo(() => {

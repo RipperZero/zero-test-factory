@@ -1,5 +1,8 @@
+engineStrict: true
+
 allowBuilds:
   core-js: false
   esbuild: true
   node-pty: false
+
 minimumReleaseAge: 0

@@ -34,7 +34,7 @@ const useHandleTap = (
       handleTap(event);
     }, delay);
 
-    // eslint-disable-next-line react-hooks/immutability
+    // oxlint-disable-next-line official-hooks/immutability
     timeoutIdRef.current = newTimeoutId;
   });
 

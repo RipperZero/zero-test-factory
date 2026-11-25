@@ -1,0 +1,74 @@
+{
+  // Enable editor completion and validation for the installed Oxlint version.
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Enable native TypeScript and React rules. Core JavaScript rules are always available.
+  "plugins": ["typescript", "react"],
+  // Use the official eslint-plugin-react-hooks for Hooks and
+  // React Compiler checks to avoid duplicate diagnostics.
+  // Oxlint reserves the react-hooks namespace for its native rules.
+  "jsPlugins": [
+    { "name": "official-hooks", "specifier": "eslint-plugin-react-hooks" }
+  ],
+  // Opt into individual rules instead of enabling the entire correctness category.
+  "categories": { "correctness": "off" },
+  // Oxlint ignores node_modules by default. Keep the project-specific ESLint ignores
+  // and exclude the archived ESLint configuration.
+  "ignorePatterns": [
+    "dist/",
+    "public/",
+    "storybook-static/",
+    "vite.config.mts",
+    "_eslint.config.js"
+  ],
+  // Oxlint parses JSX and TypeScript directly. Browser globals apply to browser demos.
+  "env": { "browser": true },
+  "rules": {
+    // Official recommended preset from eslint-plugin-react-hooks 7.1.1.
+    // Sync this block with configs.recommended.rules when upgrading the plugin.
+    "official-hooks/rules-of-hooks": "error",
+    "official-hooks/exhaustive-deps": "warn",
+    "official-hooks/static-components": "error",
+    "official-hooks/use-memo": "error",
+    "official-hooks/preserve-manual-memoization": "error",
+    "official-hooks/incompatible-library": "warn",
+    "official-hooks/immutability": "error",
+    "official-hooks/globals": "error",
+    "official-hooks/refs": "error",
+    "official-hooks/set-state-in-effect": "error",
+    "official-hooks/error-boundaries": "error",
+    "official-hooks/purity": "error",
+    "official-hooks/set-state-in-render": "error",
+    "official-hooks/unsupported-syntax": "warn",
+    "official-hooks/config": "error",
+    "official-hooks/gating": "error",
+
+    // Preserve the Fast Refresh warning and allow constant exports for Vite.
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    // Warn when rendered list items lack a key.
+    "react/jsx-key": "warn",
+
+    // Preserve the existing TypeScript warning levels and underscore exemptions.
+    "typescript/no-explicit-any": "warn",
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_"
+      }
+    ],
+
+    // Forbid direct imports of top-level @mui packages.
+    "no-restricted-imports": [
+      "error",
+      { "patterns": [{ "regex": "^@mui/[^/]+$" }] }
+    ],
+    "no-empty": "warn",
+    "no-irregular-whitespace": "warn"
+  },
+  // TypeScript checks unresolved names in TS/TSX. Keep ESLint's check for JS.
+  "overrides": [
+    { "files": ["**/*.{js,jsx,mjs,cjs}"], "rules": { "no-undef": "error" } }
+  ]
+}

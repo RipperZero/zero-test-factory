@@ -1,6 +1,7 @@
 {
   "recommendations": [
-    "dbaeumer.vscode-eslint",
+    "oxc.oxc-vscode",
+    "TypeScriptTeam.native-preview",
     "prettier.prettier-vscode",
     "naumovs.color-highlight",
     "usernamehw.errorlens",

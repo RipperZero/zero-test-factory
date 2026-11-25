@@ -155,7 +155,7 @@ const Konva: FC<KonvaProps> = ({
   // #region useEffect functions start
   useEffect(() => {
     if (displayStars) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // oxlint-disable-next-line official-hooks/set-state-in-effect
       setStars(generateShapes(width, height));
     }
   }, [displayStars, height, width]);

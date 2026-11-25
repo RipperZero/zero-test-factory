@@ -1,4 +1,5 @@
 {
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
   "editor.formatOnSave": true,
   "editor.renderWhitespace": "trailing",
   "explorer.fileNesting.enabled": true,
@@ -10,8 +11,9 @@
   "workbench.colorCustomizations": {
     "editorWhitespace.foreground": "#fbff00"
   },
-  "js/ts.tsdk.path": "node_modules/typescript/lib",
-  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  // Use the native language server from the project TypeScript package.
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "./node_modules/typescript",
 
   // #region tailwindCSS ---start
   "tailwindCSS.experimental.configFile": null,
