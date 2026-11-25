@@ -2,13 +2,12 @@ import type { FC } from "react";
 
 import { Button, Form, Input, Space } from "antd";
 
+import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons";
 import isEmail from "validator/es/lib/isEmail";
 import isIdentityCard from "validator/es/lib/isIdentityCard";
 import isMobilePhone from "validator/es/lib/isMobilePhone";
 
 import type { RegisterUserReqParams } from "@api.testFactory";
-
-import { EyeInvisibleOutlined, EyeTwoTone } from "@ant-design/icons";
 
 type UserFormProps = {
   loading?: boolean;

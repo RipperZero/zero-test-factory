@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 test.use({
   viewport: {
@@ -16,7 +16,7 @@ const readFirstNumber = async (locator: Locator) => {
   return Number(match?.[0]);
 };
 
-const statLocator = (page: Parameters<typeof test>[0]["page"], label: string) => {
+const statLocator = (page: Page, label: string) => {
   return page.locator(".ant-statistic").filter({
     has: page.getByText(new RegExp(`^${label}$`)),
   });
@@ -41,7 +41,9 @@ test.describe("PretextCosmicPage", () => {
     );
   });
 
-  test("renders the main showcase areas with computed stats", async ({ page }) => {
+  test("renders the main showcase areas with computed stats", async ({
+    page,
+  }) => {
     await page.goto("/pretext-cosmic", { waitUntil: "domcontentloaded" });
 
     await expect(
@@ -50,12 +52,20 @@ test.describe("PretextCosmicPage", () => {
     await expect(page.getByText("Control Deck")).toBeVisible();
     await expect(page.getByRole("slider")).toBeVisible();
     await expect(page.getByRole("switch")).toBeVisible();
-    await expect(page.getByText("Move your mouse through the nebula")).toBeVisible();
+    await expect(
+      page.getByText("Move your mouse through the nebula"),
+    ).toBeVisible();
 
-    expect(await readFirstNumber(statLocator(page, "Fragments"))).toBeGreaterThan(0);
+    expect(
+      await readFirstNumber(statLocator(page, "Fragments")),
+    ).toBeGreaterThan(0);
     expect(await readFirstNumber(statLocator(page, "Rows"))).toBeGreaterThan(0);
-    expect(await readFirstNumber(statLocator(page, "Line width"))).toBeGreaterThan(0);
-    expect(await readFirstNumber(statLocator(page, "Canvas"))).toBeGreaterThan(0);
+    expect(
+      await readFirstNumber(statLocator(page, "Line width")),
+    ).toBeGreaterThan(0);
+    expect(await readFirstNumber(statLocator(page, "Canvas"))).toBeGreaterThan(
+      0,
+    );
   });
 
   test("updates controls and keeps the stage interactive", async ({ page }) => {
@@ -80,6 +90,8 @@ test.describe("PretextCosmicPage", () => {
       initialChecked === "true" ? "false" : "true",
     );
 
-    await expect(page.getByText("Powered by Pretext line routing")).toBeVisible();
+    await expect(
+      page.getByText("Powered by Pretext line routing"),
+    ).toBeVisible();
   });
 });

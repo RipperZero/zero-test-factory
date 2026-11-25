@@ -15,7 +15,7 @@ const authorizationToken = "Bearer fb427c1ae974883fb06afbc6c8-6654dcaf33c7e";
 
 const graphqlEndpoint =
   "https://10.168.3.140:8443/web-platform-server/10201/karte";
-  // "http://10.168.3.140:9993/web-platform-server/10201/karte";
+// "http://10.168.3.140:9993/web-platform-server/10201/karte";
 
 const fetcher = createGraphiQLFetcher({
   url: graphqlEndpoint,

@@ -7,13 +7,14 @@ const config: CodegenConfig = {
   // common schema file URI
   // schema: "./graphql/dialysisCollaboration.graphql",
   hooks: {
-    afterOneFileWrite: ["prettier --write"],
+    // Run after any output-specific repair hooks. Codegen appends the output path.
+    afterOneFileWrite: ["oxfmt --write"],
   },
   generates: {
     "./src/@types/@api/graphQL.d.ts": {
       // typescript-operations 6.1.10 emits Incremental with a top-level export even
       // when noExport is true, turning the ambient module below into an augmentation.
-      // Remove that export before the global Prettier hook formats the generated file.
+      // Remove that export before the global Oxfmt hook formats the generated file.
       hooks: {
         afterOneFileWrite: ["node scripts/fix-graphql-codegen-no-export.mjs"],
       },

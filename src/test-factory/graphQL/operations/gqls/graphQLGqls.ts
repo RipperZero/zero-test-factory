@@ -1,6 +1,11 @@
-import { gql } from "@apollo/client";
+import { gql, type TypedDocumentNode } from "@apollo/client";
 
-const QUERY_DIALYSIS_COLLABORATION_CONFIG = gql`
+import type {
+  DialysisCollaborationConfigQuery,
+  DialysisCollaborationEditConfigQuery,
+} from "@api.graphQL";
+
+const QUERY_DIALYSIS_COLLABORATION_CONFIG: TypedDocumentNode<DialysisCollaborationConfigQuery> = gql`
   query DialysisCollaborationConfig {
     dialysisCollaborationConfig {
       result
@@ -15,7 +20,7 @@ const QUERY_DIALYSIS_COLLABORATION_CONFIG = gql`
   }
 `;
 
-const QUERY_DIALYSIS_COLLABORATION_EDIT_CONFIG = gql`
+const QUERY_DIALYSIS_COLLABORATION_EDIT_CONFIG: TypedDocumentNode<DialysisCollaborationEditConfigQuery> = gql`
   query DialysisCollaborationEditConfig {
     dialysisCollaborationEditConfig {
       result

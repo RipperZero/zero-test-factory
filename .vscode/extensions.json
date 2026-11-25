@@ -2,7 +2,6 @@
   "recommendations": [
     "oxc.oxc-vscode",
     "TypeScriptTeam.native-preview",
-    "prettier.prettier-vscode",
     "naumovs.color-highlight",
     "usernamehw.errorlens",
     "mkxml.vscode-filesize",

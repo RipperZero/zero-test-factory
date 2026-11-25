@@ -9,7 +9,6 @@ const CounterProviderInner: FC = () => {
   return <></>;
 };
 
-
 type CounterProviderProps = unknown;
 
 const CounterProvider: FC<PropsWithChildren<CounterProviderProps>> = ({

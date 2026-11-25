@@ -1,8 +1,9 @@
 import type { FC } from "react";
 
+import { useQuery } from "@tanstack/react-query";
+
 import { findAllUser } from "@/api";
 import { UserTable } from "@/test-factory/components";
-import { useQuery } from "@tanstack/react-query";
 
 const TestBaseQuery: FC = () => {
   // #region hooks start

@@ -2,11 +2,10 @@ import type { FC } from "react";
 
 import { App } from "antd";
 
+import { useMutation } from "@tanstack/react-query";
+
 import { registerUser } from "@/api";
 import { UserForm } from "@/test-factory/components/UserForm";
-import {
-  useMutation, // useQueryClient
-} from "@tanstack/react-query";
 
 type TestMutationProps = unknown;
 

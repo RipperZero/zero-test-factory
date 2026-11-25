@@ -140,6 +140,7 @@
 
 /* @see https://tailwindcss.com/docs/adding-custom-styles#arbitrary-values */
 @utility safe-dvh-* {
+  /* prettier-ignore */
   height: calc(
     --value([integer]) *
       /* defaults to 1vh if --dynamic-viewport-height is not set */
@@ -147,6 +148,7 @@
   );
 }
 @utility safe-min-dvh-* {
+  /* prettier-ignore */
   min-height: calc(
     --value([integer]) *
       /* defaults to 1vh if --dynamic-viewport-height is not set */
@@ -154,6 +156,7 @@
   );
 }
 @utility safe-max-dvh-* {
+  /* prettier-ignore */
   max-height: calc(
     --value([integer]) *
       /* defaults to 1vh if --dynamic-viewport-height is not set */

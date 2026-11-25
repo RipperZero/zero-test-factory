@@ -3,12 +3,11 @@ import { RouterProvider } from "react-router/dom";
 
 import { App, ConfigProvider } from "antd";
 
-// import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { ClickToComponent } from "click-to-react-component";
-
 import { StyleProvider } from "@ant-design/cssinjs";
 import { ApolloProvider } from "@apollo/client/react";
 import { QueryClientProvider } from "@tanstack/react-query";
+// import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { ClickToComponent } from "click-to-react-component";
 
 import { reactQueryClient } from "./api";
 // import VConsole from "vconsole";

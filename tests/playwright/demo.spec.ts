@@ -9,8 +9,12 @@ test.describe("Playwright feature demos", () => {
     await expect(
       page.getByRole("heading", { name: "Pretext Cosmic Drift" }),
     ).toBeVisible();
-    await expect(page.getByText("Move your mouse through the nebula")).toBeVisible();
-    await expect(page.getByText("Powered by Pretext line routing")).toBeVisible();
+    await expect(
+      page.getByText("Move your mouse through the nebula"),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Powered by Pretext line routing"),
+    ).toBeVisible();
 
     const slider = page.getByRole("slider");
     await expect(slider).toBeVisible();
@@ -25,9 +29,9 @@ test.describe("Playwright feature demos", () => {
 
     await page.mouse.move(viewport.width * 0.5, viewport.height * 0.6);
 
-    await expect(page.getByText("Powered by Pretext line routing")).toContainText(
-      "Powered by Pretext line routing",
-    );
+    await expect(
+      page.getByText("Powered by Pretext line routing"),
+    ).toContainText("Powered by Pretext line routing");
 
     const headingCount = await page.evaluate(() => {
       return document.querySelectorAll("h1, h2, h3, h4, h5, h6").length;

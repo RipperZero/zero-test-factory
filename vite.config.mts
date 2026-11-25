@@ -4,13 +4,12 @@ import mkcert from "vite-plugin-mkcert";
 import progressModule from "vite-plugin-progress";
 import svgr from "vite-plugin-svgr";
 
+import tailwindcss from "@tailwindcss/vite";
 import { codeInspectorPlugin } from "code-inspector-plugin";
 // import { readFileSync } from "node:fs";
 // import { ServerOptions } from "node:https";
 import { resolve } from "node:path";
 import picocolors from "picocolors";
-
-import tailwindcss from "@tailwindcss/vite";
 
 type ProgressPlugin = (typeof import("vite-plugin-progress"))["default"];
 const progress = progressModule as unknown as ProgressPlugin;

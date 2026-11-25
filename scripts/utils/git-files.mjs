@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 
 import { EOL_IGNORE } from "./config.mjs";
 
@@ -36,7 +37,7 @@ function isTextFile(file) {
  */
 export function getTrackedTextFiles() {
   return getTrackedFiles().filter((file) => {
-    if (EOL_IGNORE.has(file)) {
+    if (EOL_IGNORE.has(file) || !existsSync(file)) {
       return false;
     }
 

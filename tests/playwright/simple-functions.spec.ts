@@ -43,13 +43,10 @@ test.describe("simple function tests", () => {
 
   test("carveTextLineSlots removes blocked segments and sorts the remaining slots", () => {
     expect(
-      carveTextLineSlots(
-        { left: 0, right: 420 },
-        [
-          { left: 110, right: 170 },
-          { left: 250, right: 290 },
-        ],
-      ),
+      carveTextLineSlots({ left: 0, right: 420 }, [
+        { left: 110, right: 170 },
+        { left: 250, right: 290 },
+      ]),
     ).toEqual([
       { left: 0, right: 110 },
       { left: 290, right: 420 },
