@@ -3,7 +3,7 @@
 // };
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
-export const isFunction = (v: any): v is Function => typeof v == "function";
+export const isFunction = (v: unknown): v is Function => typeof v == "function";
 
 console.log(isFunction(undefined));
 

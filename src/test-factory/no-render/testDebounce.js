@@ -1,4 +1,4 @@
-const debounce = (fn, delay) => {
+const _debounce = (fn, delay) => {
   let timeout = null;
 
   return () => {

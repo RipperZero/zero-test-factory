@@ -12,7 +12,6 @@ import { strictIndexOf } from "./strictIndexOf";
  * @returns {number} Returns the index of the matched value, else `-1`.
  */
 export const baseIndexOf = (array, value, fromIndex) => {
-  // eslint-disable-next-line no-self-compare
   return value === value
     ? strictIndexOf(array, value, fromIndex)
     : baseFindIndex(array, baseIsNaN, fromIndex);

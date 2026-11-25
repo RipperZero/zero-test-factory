@@ -1,0 +1,51 @@
+# Auto detect text files
+* text=auto
+
+# Source code
+*.ts      text eol=lf
+*.tsx     text eol=lf
+*.js      text eol=lf
+*.jsx     text eol=lf
+*.mjs     text eol=lf
+*.cjs     text eol=lf
+
+# Config
+*.json    text eol=lf
+*.jsonc   text eol=lf
+*.yaml    text eol=lf
+*.yml     text eol=lf
+*.toml    text eol=lf
+
+# Patches
+patches/draft-js@0.11.7.patch text eol=lf
+
+# Styles
+*.css     text eol=lf
+*.scss    text eol=lf
+*.sass    text eol=lf
+*.less    text eol=lf
+
+# HTML
+*.html    text eol=lf
+
+# SVG
+*.svg     text eol=lf
+
+# Documentation
+*.md      text eol=lf
+
+# Shell
+*.sh      text eol=lf
+
+# Windows Script
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+
+# Binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.woff    binary
+*.woff2   binary

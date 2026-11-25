@@ -1,7 +1,7 @@
 export {};
 // @see https://mp.weixin.qq.com/s/QtlViS4uV0iUfO7f6F9Myw
 
-const ColorsObj = {
+const _ColorsObj = {
   red: "#DF2C2E",
   blue: "#008ED6",
   orange: "#E05123",
@@ -25,7 +25,7 @@ type PickUtil<
   [P in K]: T[P];
 };
 
-type TestPickUtil = PickUtil<Template, "a">;
+type _TestPickUtil = PickUtil<Template, "a">;
 // 官方Pick没有默认值
 // type TestPick = Pick<Template>;
 // #endregion -------------------------------- Pick
@@ -35,8 +35,8 @@ type ReadOnlyUtil<T> = {
   readonly [P in keyof T]: T[P];
 };
 
-type TestReadOnlyUtil = ReadOnlyUtil<Template>;
-type TestReadOnly = Readonly<Template>;
+type _TestReadOnlyUtil = ReadOnlyUtil<Template>;
+type _TestReadOnly = Readonly<Template>;
 // #endregion -------------------------------- ReadOnly
 
 // #region -------------------------------- FirstArray
@@ -44,13 +44,13 @@ type PickArrayElement<T extends unknown[]> = T["length"] extends 0
   ? never
   : T[0];
 
-type TestPickArrayElementUtil = PickArrayElement<Template[]>;
+type _TestPickArrayElementUtil = PickArrayElement<Template[]>;
 // #endregion -------------------------------- FirstArray
 
 // #region -------------------------------- TupleLength
 type TupleLength<T extends unknown[]> = T["length"];
 
-type TestTupleLengthUtil = TupleLength<TemplateTuple>;
+type _TestTupleLengthUtil = TupleLength<TemplateTuple>;
 // #endregion -------------------------------- TupleLength
 
 // #region -------------------------------- Exclude
@@ -60,7 +60,7 @@ type TestTupleLengthUtil = TupleLength<TemplateTuple>;
  */
 type ExcludeUtil<U, E> = U extends E ? never : U;
 
-type TestExcludeUtil = ExcludeUtil<"a" | "b", "a" | "c">;
+type _TestExcludeUtil = ExcludeUtil<"a" | "b", "a" | "c">;
 // #endregion -------------------------------- Exclude
 
 // TODO Awaited
@@ -70,5 +70,5 @@ type TestExcludeUtil = ExcludeUtil<"a" | "b", "a" | "c">;
 // #region -------------------------------- If
 type If<C, T, F> = C extends true ? T : F;
 
-type TestIf = If<true, number, string>;
+type _TestIf = If<true, number, string>;
 // #endregion -------------------------------- If

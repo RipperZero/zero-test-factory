@@ -109,7 +109,7 @@ const TestCompiler: FC<TestCompilerProps> = () => {
   const [countA, setCountA] = useState(0);
   const [countB, setCountB] = useState(0);
   const objC = { count: 0 };
-  const refC = useRef({ count: 0 });
+  const countRef = useRef({ count: 0 });
   // #endregion hooks end
 
   // #region useEffect functions start
@@ -124,7 +124,7 @@ const TestCompiler: FC<TestCompilerProps> = () => {
   };
   const printAllC = () => {
     console.log("objC", objC);
-    console.log("refC", refC.current);
+    console.log("countRef", countRef.current);
   };
   // #endregion logic functions end
 
@@ -158,7 +158,7 @@ const TestCompiler: FC<TestCompilerProps> = () => {
           // eslint-disable-next-line react-hooks/immutability
           onClick={() => {
             objC.count += 1;
-            refC.current.count += 1;
+            countRef.current.count += 1;
           }}
         >
           Add all CountC(obj & ref)

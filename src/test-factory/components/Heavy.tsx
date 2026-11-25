@@ -15,7 +15,6 @@ const Heavy: FC<HeavyProps> = ({ count }) => {
   // #region useEffect functions start
   useEffect(() => {
     // simulate telemetry for heavy component
-    // eslint-disable-next-line no-console
     console.log("Heavy rendered for count", count);
   }, [count]);
   // #endregion useEffect functions end

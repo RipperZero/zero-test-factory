@@ -22,7 +22,7 @@ type TiltProps = unknown;
 
 const Tilt: FC<TiltProps> = () => {
   // #region hooks start
-  const [animatedSprings, animatedSpringApi] = useSpring(() => {
+  const [animatedSprings, _animatedSpringApi] = useSpring(() => {
     return {
       xys: [0, 0, 1],
       config: {

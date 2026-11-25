@@ -1,15 +1,10 @@
-import { type FC, Suspense, use, useEffect, useState } from "react";
+import { type FC, Suspense, use, useState } from "react";
 
-import { Button, Card, Empty, Skeleton, Typography } from "antd";
-
-import { sleep, tryit } from "radash";
+import { Button, Card, Skeleton, Typography } from "antd";
 
 import type { GetPatientList } from "@api.mockAPI";
 
 import { getPatientList } from "@/api";
-import { isNullish } from "@/shared/utils/tools";
-
-import { Show } from "./Show";
 
 // const getPatientListPromise = getPatientList();
 

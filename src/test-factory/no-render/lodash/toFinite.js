@@ -37,6 +37,5 @@ export const toFinite = (value) => {
     return sign * MAX_INTEGER;
   }
 
-  // eslint-disable-next-line no-self-compare
   return value === value ? value : 0;
 };

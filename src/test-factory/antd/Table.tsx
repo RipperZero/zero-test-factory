@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, use, useEffect, useRef, useState } from "react";
 import type { FC, Key, ReactNode } from "react";
 
 import type { InputRef } from "antd";
 import { Button, Form, Input, Popconfirm, Table } from "antd";
 import type { FormInstance } from "antd/es/form";
 
-const EditableContext = createContext<FormInstance<any> | null>(null);
+const EditableContext = createContext<FormInstance<Item> | null>(null);
 
 type Item = {
   key: string;
@@ -18,13 +18,13 @@ type EditableRowProps = {
   index: number;
 };
 
-const EditableRow: FC<EditableRowProps> = ({ index, ...props }) => {
-  const [form] = Form.useForm();
+const EditableRow: FC<EditableRowProps> = ({ index: _index, ...props }) => {
+  const [form] = Form.useForm<Item>();
   return (
     <Form form={form} component={false}>
-      <EditableContext.Provider value={form}>
+      <EditableContext value={form}>
         <tr {...props} />
-      </EditableContext.Provider>
+      </EditableContext>
     </Form>
   );
 };
@@ -49,7 +49,7 @@ const EditableCell: FC<EditableCellProps> = ({
 }) => {
   const [editing, setEditing] = useState(false);
   const inputRef = useRef<InputRef>(null);
-  const form = useContext(EditableContext)!;
+  const form = use(EditableContext)!;
 
   useEffect(() => {
     if (editing) {

@@ -3,7 +3,7 @@ import type { FC } from "react";
 
 import { Typography } from "antd";
 
-import { CounterContext } from "./provider/CounterProvider";
+import { CounterContext } from "./provider/CounterContext";
 
 type CountProps = unknown;
 

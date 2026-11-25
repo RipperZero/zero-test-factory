@@ -106,6 +106,7 @@ let sculptureList = [
 ];
 
 // How useState works inside React (simplified).
+// eslint-disable-next-line @eslint-react/no-unnecessary-use-prefix -- Educational implementation of React useState.
 function useState(initialState) {
   console.log(componentHooks);
   console.log(currentHookIndex);

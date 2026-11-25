@@ -1,5 +1,7 @@
-import { createContext, useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { FC, PropsWithChildren } from "react";
+
+import { CounterContext, type CounterContextType } from "./CounterContext";
 
 const CounterProviderInner: FC = () => {
   console.log("===CounterProviderInner render===");
@@ -7,12 +9,6 @@ const CounterProviderInner: FC = () => {
   return <></>;
 };
 
-type CounterContextType = {
-  count: number;
-  add: () => void;
-};
-
-const CounterContext = createContext<CounterContextType | null>(null);
 
 type CounterProviderProps = unknown;
 
@@ -58,5 +54,4 @@ const CounterProvider: FC<PropsWithChildren<CounterProviderProps>> = ({
   // #endregion render functions end
 };
 
-export type { CounterContextType };
-export { CounterContext, CounterProvider };
+export { CounterProvider };

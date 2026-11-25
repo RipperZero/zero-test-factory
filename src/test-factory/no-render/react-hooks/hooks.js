@@ -6,6 +6,7 @@ const fiber = {
   memorizedState: null,
 };
 
+// eslint-disable-next-line @eslint-react/no-unnecessary-use-prefix -- Educational implementation of React useState.
 function useState(initialState) {
   let hook;
 
@@ -78,8 +79,8 @@ function schedule() {
 }
 
 function App() {
-  const [num, updateNum] = useState(0);
-  const [num1, updateNum1] = useState(10);
+  const [num, setNum] = useState(0);
+  const [num1, setNum1] = useState(10);
 
   console.log("isMount", isMount);
   console.log("num", num);
@@ -87,10 +88,10 @@ function App() {
 
   return {
     onClick() {
-      updateNum((num) => num + 1);
+      setNum((num) => num + 1);
     },
     onfocus() {
-      updateNum1((num1) => num1 + 10);
+      setNum1((num1) => num1 + 10);
     },
   };
 }

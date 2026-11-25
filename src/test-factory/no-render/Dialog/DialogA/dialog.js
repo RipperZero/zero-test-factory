@@ -20,3 +20,5 @@ const closeBox = () => {
 
 // 点击遮罩层
 const popLayer = closeBox;
+
+export { popBox, popLayer };

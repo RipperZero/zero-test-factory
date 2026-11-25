@@ -46,7 +46,6 @@ type ActorState = {
   tilt: number;
 };
 
-
 type TextFragment = {
   id: string;
   text: string;
@@ -369,7 +368,7 @@ const buildProjection = (
 
     for (let slotIndex = 0; slotIndex < slots.length; slotIndex += 1) {
       const slot = slots[slotIndex];
-      const line = layoutNextLine(prepared, cursor, slot.right - slot.left);
+      const line = layoutNextLine(prepared, slot.right - slot.left, cursor);
 
       if (line === null) {
         return {
@@ -601,8 +600,16 @@ const PretextCosmicPage: FC<PretextCosmicPageProps> = () => {
       setStageRect({ height: nextHeight, width: nextWidth });
 
       if (isStaticVisualMode) {
-        const fixedX = clamp(nextWidth * 0.56, 120, Math.max(nextWidth - 120, 120));
-        const fixedY = clamp(nextHeight * 0.38, 140, Math.max(nextHeight - 140, 140));
+        const fixedX = clamp(
+          nextWidth * 0.56,
+          120,
+          Math.max(nextWidth - 120, 120),
+        );
+        const fixedY = clamp(
+          nextHeight * 0.38,
+          140,
+          Math.max(nextHeight - 140, 140),
+        );
 
         targetRef.current = {
           x: fixedX,
@@ -657,7 +664,7 @@ const PretextCosmicPage: FC<PretextCosmicPageProps> = () => {
       clearCache();
       setLocale(undefined);
     };
-  }, [handleAnimationStep, isStaticVisualMode]);
+  }, [isStaticVisualMode]);
   // #endregion useEffect functions end
 
   // #region render functions start

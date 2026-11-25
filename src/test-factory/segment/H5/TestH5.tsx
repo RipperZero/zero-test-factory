@@ -7,7 +7,6 @@ import Food from "@/test-factory/assets/img/Food.jpg";
 import LakersLogo from "@/test-factory/assets/img/LakersLogo.jpg";
 
 import { useHandleClick } from "./hook/useHandleClick";
-import { Konva } from "./Konva";
 
 // import { toImage } from "./tools/ToolUtils";
 
@@ -28,7 +27,7 @@ const TestH5: FC<TestH5Props> = () => {
   const [count, setCount] = useState(0);
   const [targetName, setTargetName] = useState("empty");
   const [eventType, setEventType] = useState("empty");
-  const [konva, setKonva] = useState<{
+  const [_konva, setKonva] = useState<{
     width: number;
     height: number;
     dragSourceSrc?: string | null;
@@ -187,7 +186,7 @@ const TestH5: FC<TestH5Props> = () => {
           width={100}
           height={100}
           draggable
-          onDragStart={(e) => {
+          onDragStart={(_e) => {
             setDragSource(LakersLogo);
             // e.dataTransfer.setDragImage(toImage(Food)!, 0, 0);
           }}

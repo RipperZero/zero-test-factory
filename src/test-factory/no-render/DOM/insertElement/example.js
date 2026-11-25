@@ -18,3 +18,5 @@ window.onload = () => {
   const txt = document.createTextNode("Hello World");
   para.appendChild(txt);
 };
+
+export { insertParagraph };

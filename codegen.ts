@@ -4,27 +4,44 @@ const config: CodegenConfig = {
   overwrite: true,
   // for better experience with the watcher
   ignoreNoDocuments: true,
-  schema: "./graphql/dialysisCollaboration.graphql",
-  documents: "./src/test-factory/graphQL/operations/**/graphQL*.ts",
+  // common schema file URI
+  // schema: "./graphql/dialysisCollaboration.graphql",
   hooks: {
     afterOneFileWrite: ["prettier --write"],
   },
   generates: {
     "./src/@types/@api/graphQL.d.ts": {
+      // typescript-operations 6.1.10 emits Incremental with a top-level export even
+      // when noExport is true, turning the ambient module below into an augmentation.
+      // Remove that export before the global Prettier hook formats the generated file.
+      hooks: {
+        afterOneFileWrite: ["node scripts/fix-graphql-codegen-no-export.mjs"],
+      },
+      // schema file URI
+      schema: "./graphql/dialysisCollaboration.graphql",
+      // gql file URI
+      documents: "./src/test-factory/graphQL/operations/**/graphQL*.ts",
+      // documents: "./src/app/@common/operations/gqls/dialysisCollaborationGqls.ts",
+      // documents: [
+      //   "./src/app/aaa/operations/queries/bbb.ts",
+      //   "./src/app/aaa/operations/mutations/bbb.ts",
+      //   "./src/app/@common/operations/bbb.ts",
+      // ],
+
       plugins: [
         {
           add: {
+            placement: "prepend",
             content: 'declare module "@api.graphQL" {',
           },
         },
+        "typescript-operations",
         {
           add: {
             placement: "append",
             content: "}",
           },
         },
-        "typescript",
-        "typescript-operations",
       ],
       config: {
         // #region typescript config ---start
@@ -35,6 +52,13 @@ const config: CodegenConfig = {
 
         // Use `unknown` instead of `any`
         defaultScalarType: "unknown",
+
+        // @see https://the-guild.dev/graphql/codegen/plugins/typescript/typescript#scalars
+        scalars: {
+          Byte: "number",
+          Short: "number",
+          Long: "number",
+        },
 
         enumsAsTypes: true,
         futureProofUnions: true,
@@ -61,18 +85,19 @@ const config: CodegenConfig = {
         // important!!!!
         onlyOperationTypes: true,
 
-        preResolveTypes: true,
-
-        // important!!!!
-        // Apollo Client doesn't add the `__typename` field to root types so
-        // don't generate a type for the `__typename` for root operation types.
+        // Since typescript-operations 6.x, `__typename` is generated only when
+        // selected explicitly or when `nonOptionalTypename` is enabled.
+        // Apollo Client automatically requests it for nested objects, but not
+        // for root operation types, so keep the generated types consistent.
+        // @see https://the-guild.dev/graphql/codegen/docs/migration/operations-and-client-preset-from-5-0#5-__typename-is-only-generated-when-used
+        // @see https://github.com/dotansimha/graphql-code-generator/blob/master/website/content/docs/migration/operations-and-client-preset-from-5-0.mdx#5-__typename-is-only-generated-when-used
         skipTypeNameForRoot: true,
+        nonOptionalTypename: true,
 
-        // Apollo Client always includes `__typename` fields
-        // nonOptionalTypename: true,
-
-        // Flatten fragment spread and inline fragments into a simple selection set before generating.
-        flattenGeneratedTypes: true,
+        // Preserve named Fragment references instead of expanding every spread.
+        // `combine` restores the pre-v6 style: `{ __typename: ... } & SomeFragment`.
+        // @see https://the-guild.dev/graphql/codegen/plugins/typescript/typescript-operations#inlinefragmenttypes
+        inlineFragmentTypes: "combine",
         // #endregion typescript-operations config ---end
       },
     },

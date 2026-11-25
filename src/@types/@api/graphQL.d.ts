@@ -1,16 +1,7 @@
 declare module "@api.graphQL" {
-  type Maybe<T> = T | null;
-  type InputMaybe<T> = Maybe<T>;
+  /** Internal type. DO NOT USE DIRECTLY. */
   type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-  type MakeOptional<T, K extends keyof T> = Omit<T, K> & {
-    [SubKey in K]?: Maybe<T[SubKey]>;
-  };
-  type MakeMaybe<T, K extends keyof T> = Omit<T, K> & {
-    [SubKey in K]: Maybe<T[SubKey]>;
-  };
-  type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = {
-    [_ in K]?: never;
-  };
+  /** Internal type. DO NOT USE DIRECTLY. */
   type Incremental<T> =
     | T
     | {
@@ -18,27 +9,18 @@ declare module "@api.graphQL" {
           ? T[P]
           : never;
       };
-  /** All built-in and custom scalars, mapped to their actual values */
-  type Scalars = {
-    ID: { input: string; output: string };
-    String: { input: string; output: string };
-    Boolean: { input: boolean; output: boolean };
-    Int: { input: number; output: number };
-    Float: { input: number; output: number };
-  };
-
   type DialysisCollaborationConfigQueryVariables = Exact<{
     [key: string]: never;
   }>;
 
   type DialysisCollaborationConfigQuery = {
     dialysisCollaborationConfig: {
-      __typename?: "DialysisCollaborationConfigRes";
+      __typename: "DialysisCollaborationConfigRes";
       result: boolean;
       code: string;
       message: string;
       data: {
-        __typename?: "DialysisCollaborationConfig";
+        __typename: "DialysisCollaborationConfig";
         id: string;
         isOptionEnabled: boolean;
         dialysisDocTypeCode: number;
@@ -52,12 +34,12 @@ declare module "@api.graphQL" {
 
   type DialysisCollaborationEditConfigQuery = {
     dialysisCollaborationEditConfig: {
-      __typename?: "DialysisCollaborationEditConfigRes";
+      __typename: "DialysisCollaborationEditConfigRes";
       result: boolean;
       code: string;
       message: string;
       data: {
-        __typename?: "DialysisCollaborationEditConfig";
+        __typename: "DialysisCollaborationEditConfig";
         id: string;
         isFreeEditable: boolean;
         isChiefEditable: boolean;

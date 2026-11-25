@@ -1,7 +1,7 @@
 export {};
 // @see https://segmentfault.com/a/1190000023943952
 
-const SEPARATOR = "---------------------";
+const _SEPARATOR = "---------------------";
 
 // ?? 与 ||
 // falsy 值（""/NaN/0） || 并不会忽略

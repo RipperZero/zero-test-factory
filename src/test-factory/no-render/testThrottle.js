@@ -1,5 +1,5 @@
 // 状态位
-const throttleA = (fn, delay) => {
+const _throttleA = (fn, delay) => {
   let isValid = true;
 
   return function () {
@@ -33,4 +33,4 @@ const bbb = (arg) => {
   console.log("arg =>>>", arg);
 };
 
-const b = throttleB(bbb, 1000);
+const _b = throttleB(bbb, 1000);

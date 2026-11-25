@@ -15,3 +15,5 @@ const closeDialog = () => {
   overlay.style.display = "none";
   dialog.style.display = "none";
 };
+
+export { btnOnClick, closeDialog };

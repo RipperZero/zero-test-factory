@@ -234,7 +234,7 @@
 
 const sleep = async () => {
   const wait = () =>
-    new Promise((res, rej) => {
+    new Promise((res, _rej) => {
       res(666);
       //   setTimeout(res, 2000);
     });

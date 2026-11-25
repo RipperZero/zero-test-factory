@@ -68,7 +68,6 @@ export const baseDifference = (array, values, iteratee, comparator) => {
     const computed = iteratee == null ? value : iteratee(value);
     value = comparator || value !== 0 ? value : 0;
 
-    // eslint-disable-next-line no-self-compare
     if (isCommon && computed === computed) {
       let valuesIndex = valuesLength;
 

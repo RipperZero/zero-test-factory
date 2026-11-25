@@ -35,13 +35,13 @@ const getJSON = (url) => {
 //   )
 //   .catch();
 
-const sleep = (interval) => {
+const _sleep = (interval) => {
   return new Promise((resolve) => {
     setTimeout(resolve, interval);
   });
 };
 
-const getResult = async () => {
+const _getResult = async () => {
   // getJSON("http://localhost:8090/zero").then((result) => {
   //   console.log(result);
   // });

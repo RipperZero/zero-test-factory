@@ -2,6 +2,7 @@
 // let onLoadFuncArray = []; → ×
 
 // window.onLoadFuncArray = [];
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 var onLoadFuncArray = [];
 
 const addLoadEvent = (func) => {

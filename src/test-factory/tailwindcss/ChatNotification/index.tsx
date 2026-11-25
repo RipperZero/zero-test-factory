@@ -49,6 +49,7 @@ const ChatNotification: FC<ChatNotificationProps> = () => {
 
       <div className="container columns-2 gap-8 hover:columns-3">
         {Array.from({ length: 10 }).map((_, index) => {
+          // eslint-disable-next-line @eslint-react/no-array-index-key -- Positional demo rows have no persistent item identity.
           return <div key={index}>{index}</div>;
         })}
       </div>

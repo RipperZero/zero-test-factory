@@ -5,7 +5,7 @@ type TemplateProps = unknown;
 
 const Template: FC<TemplateProps> = () => {
   // #region hooks start
-  const [_temp, setTemp] = useState();
+  const [_temp] = useState();
   // #endregion hooks end
 
   // #region useEffect functions start

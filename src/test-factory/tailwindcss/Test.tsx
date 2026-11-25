@@ -45,6 +45,7 @@ const Test: FC<TestProps> = () => {
 
         {Array.from({ length: 10 }).map((_, index) => {
           return (
+            // eslint-disable-next-line @eslint-react/no-array-index-key -- Positional demo rows have no persistent item identity.
             <div key={index} className="m-6 h-[50px] bg-blue-500">
               {index}
             </div>

@@ -55,24 +55,19 @@ const Counter: FC = () => {
   });
   // #endregion hooks end
 
-  const [aaa, setaaa] = useState(0);
+  const [aaa, setAaa] = useState(0);
 
   // #region useEffect functions start
   useEffect(() => {
-    setTimeout(() => {
-      setaaa(aaa + 1);
-      setaaa(aaa + 1);
-      setaaa(aaa + 1);
+    const timeoutId = setTimeout(() => {
+      setAaa(aaa + 1);
+      setAaa(aaa + 1);
+      setAaa(aaa + 1);
     }, 2000);
+
+    return () => clearTimeout(timeoutId);
   }, [aaa]);
 
-  setTimeout(() => {
-    Promise.resolve(true);
-    // setaaa(aaa + 1);
-    // setaaa(aaa + 1);
-    // setaaa(aaa + 1);
-    // console.log(aaa);
-  }, 2000);
   // #endregion useEffect functions end
 
   // #region logic functions start

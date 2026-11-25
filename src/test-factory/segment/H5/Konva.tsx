@@ -69,7 +69,7 @@ const Konva: FC<KonvaProps> = ({
 
   const [imageInfos, setImageInfos] = useState<ImageInfo[]>([]);
 
-  const stageReF = useRef<KonvaNamespace.Stage | null>(null);
+  const stageRef = useRef<KonvaNamespace.Stage | null>(null);
 
   const timeoutIdRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -134,7 +134,7 @@ const Konva: FC<KonvaProps> = ({
     handleDrag(e, setImageInfos, "end");
   };
 
-  const handleMouseEnter = (e: KonvaEventObject<MouseEvent>) => {
+  const _handleMouseEnter = (e: KonvaEventObject<MouseEvent>) => {
     console.log("=====handleMouseEnter");
     console.log(`target id -----${e.target.id()}`);
     console.log(`target name -----${e.target.name()}`);
@@ -142,7 +142,7 @@ const Konva: FC<KonvaProps> = ({
     console.log(`currentTarget name -----${e.currentTarget.name()}`);
   };
 
-  const handleTouchEnd = (e: KonvaEventObject<TouchEvent>) => {
+  const _handleTouchEnd = (e: KonvaEventObject<TouchEvent>) => {
     console.log("=====handleTouchEnd");
     console.log(`target id -----${e.target.id()}`);
     console.log(`target name -----${e.target.name()}`);
@@ -195,7 +195,7 @@ const Konva: FC<KonvaProps> = ({
       <div
         // style={{ width: width, height: height }}
         onDrop={(e) => {
-          if (typeof dragSourceSrc !== "string" || stageReF.current === null) {
+          if (typeof dragSourceSrc !== "string" || stageRef.current === null) {
             return;
           }
 
@@ -203,9 +203,9 @@ const Konva: FC<KonvaProps> = ({
           e.preventDefault();
 
           // register event position
-          stageReF.current.setPointersPositions(e);
+          stageRef.current.setPointersPositions(e);
           // get image position
-          const imagePosition = stageReF.current.getPointerPosition();
+          const imagePosition = stageRef.current.getPointerPosition();
 
           const image = toImage(dragSourceSrc, 100, 100);
 
@@ -254,7 +254,7 @@ const Konva: FC<KonvaProps> = ({
         // }}
       >
         <Stage
-          ref={stageReF}
+          ref={stageRef}
           width={width}
           height={height}
           // onContextMenu={(e) => {

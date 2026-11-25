@@ -3,7 +3,7 @@ import {
   lazy,
   startTransition,
   Suspense,
-  useContext,
+  use,
   useEffect,
   useMemo,
   useState,
@@ -27,7 +27,7 @@ const ListContext = createContext<{
 } | null>(null);
 
 function useList() {
-  const ctx = useContext(ListContext);
+  const ctx = use(ListContext);
   if (!ctx) throw new Error("useList must be used inside provider");
   return ctx;
 }
@@ -59,7 +59,7 @@ const SkillDemo: FC<SkillDemoProps> = () => {
 
   // #region render functions start
   return (
-    <ListContext.Provider value={{ count, setCount, filter, setFilter, items }}>
+    <ListContext value={{ count, setCount, filter, setFilter, items }}>
       <div style={{ padding: 12, border: "1px solid #eee", borderRadius: 6 }}>
         <h3>Skills-aware Demo (Compound Components + React19)</h3>
 
@@ -81,7 +81,7 @@ const SkillDemo: FC<SkillDemoProps> = () => {
           </Suspense>
         </div>
       </div>
-    </ListContext.Provider>
+    </ListContext>
   );
   // #endregion render functions end
 };

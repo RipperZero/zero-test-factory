@@ -128,7 +128,7 @@ const buildFlowLayout = (
     const maxWidth = sitsBesideObstacle
       ? Math.max(120, columnWidth - obstacleWidth - 16)
       : columnWidth;
-    const line = layoutNextLine(prepared, cursor, maxWidth);
+    const line = layoutNextLine(prepared, maxWidth, cursor);
 
     if (line === null) {
       break;
@@ -191,6 +191,7 @@ const LinesPreview: FC<LinesPreviewProps> = ({
           {lines.map((line, index) => {
             return (
               <div
+                // eslint-disable-next-line @eslint-react/no-array-index-key -- Positional demo rows have no persistent item identity.
                 key={`${title}-${index}-${line.start.segmentIndex}-${line.end.segmentIndex}`}
                 className="mb-2 rounded-xl bg-slate-50 px-3 py-2 last:mb-0"
                 style={{ lineHeight: `${lineHeight}px`, whiteSpace }}
@@ -263,6 +264,7 @@ const BubblePreview: FC<BubblePreviewProps> = ({
           {lines.map((line, index) => {
             return (
               <div
+                // eslint-disable-next-line @eslint-react/no-array-index-key -- Positional demo rows have no persistent item identity.
                 key={`${label}-${index}-${line.start.segmentIndex}-${line.end.segmentIndex}`}
               >
                 {line.text}
@@ -331,6 +333,7 @@ const FlowPreview: FC<FlowPreviewProps> = ({
             {flowLayout.lines.map((line, index) => {
               return (
                 <div
+                  // eslint-disable-next-line @eslint-react/no-array-index-key -- Positional demo rows have no persistent item identity.
                   key={`flow-${index}-${line.start.segmentIndex}-${line.end.segmentIndex}`}
                   className="absolute rounded-lg bg-slate-50 px-2 text-[15px] text-slate-800"
                   style={{
@@ -370,12 +373,14 @@ const PretextPage: FC<PretextPageProps> = () => {
   // #region logic functions start
   const prepared = useMemo(() => {
     return prepare(deferredText, fontShorthand, { whiteSpace: whiteSpaceMode });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deferredText, localeMode, whiteSpaceMode]);
 
   const preparedWithSegments = useMemo(() => {
     return prepareWithSegments(deferredText, fontShorthand, {
       whiteSpace: whiteSpaceMode,
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deferredText, localeMode, whiteSpaceMode]);
 
   const currentLayout = useMemo(() => {
@@ -430,6 +435,7 @@ const PretextPage: FC<PretextPageProps> = () => {
     );
 
     return layoutWithLines(preparedWhitespace, 320, lineHeight);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lineHeight, localeMode]);
 
   const whitespacePreWrapLines = useMemo(() => {
@@ -442,6 +448,7 @@ const PretextPage: FC<PretextPageProps> = () => {
     );
 
     return layoutWithLines(preparedWhitespace, 320, lineHeight);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lineHeight, localeMode]);
 
   const flowLayout = useMemo(() => {

@@ -31,6 +31,7 @@ const Flex: FC<FlexProps> = () => {
 
           return (
             <div
+              // eslint-disable-next-line @eslint-react/no-array-index-key -- Positional demo rows have no persistent item identity.
               key={index}
               style={{
                 width: cardWidth,

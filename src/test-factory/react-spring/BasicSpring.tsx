@@ -15,7 +15,7 @@ const BasicSpring: FC<BasicSpringProps> = () => {
   // #endregion useEffect functions end
 
   // #region logic functions start
-  const handleClick = () => {
+  const _handleClick = () => {
     springApi.start({
       from: { x: 0 },
       to: { x: 100 },
